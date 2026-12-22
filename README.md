@@ -1,5 +1,7 @@
 # Appointments API
 
+> **Demo project.** Its tests run against an in-memory PostgreSQL. It is not code from a client or employer system.
+
 A small booking service that takes the two problems every scheduling system has — **double-booking** and **unsafe retries** — and solves them in the database, where the guarantees are real.
 
 Built with **Node.js, TypeScript, Express and PostgreSQL**. Tested with Vitest (pg-mem in CI, no database container needed).
@@ -56,9 +58,9 @@ docker run -p 3000:3000 -e DATABASE_URL=... appointments-api
 
 ## Tests
 
-The suite covers the paths that matter in production:
+The suite covers:
 
-- concurrent-style double-booking → `409`
+- double-booking the same slot → `409`
 - idempotent replay returns the original booking
 - cancellation frees the slot for rebooking
 - unknown resource → `404`, invalid input → `400`
